@@ -1,0 +1,27 @@
+import { ArrowUpRight } from 'lucide-react'
+import { projects } from '../data.js'
+import ProjectCard from './ProjectCard.jsx'
+
+export default function SelectedProjects() {
+  return (
+    <section id="work" className="section-shell border-t border-line">
+      <div className="mb-6 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <div className="section-label">Featured Work</div>
+          <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Selected Projects</h2>
+        </div>
+        <a href="/work" className="btn-secondary w-fit">
+          Explore All Projects <ArrowUpRight size={18} />
+        </a>
+      </div>
+
+      <div className="projects-marquee">
+        <div className="projects-grid">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.title} project={project} index={index} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

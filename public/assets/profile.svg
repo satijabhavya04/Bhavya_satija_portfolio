@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Bhavya Satija portrait placeholder">
+  <defs>
+    <radialGradient id="g" cx="48%" cy="24%" r="75%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset=".42" stop-color="#b7ff2a" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#242424"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="url(#g)"/>
+  <circle cx="240" cy="170" r="78" fill="#151515"/>
+  <path d="M128 430c18-94 72-142 112-142s94 48 112 142H128Z" fill="url(#shirt)"/>
+  <path d="M174 158c22-42 58-63 107-48 32 10 48 33 55 62-39-21-89-24-162-14Z" fill="#0b0b0b"/>
+  <rect x="178" y="160" width="132" height="30" rx="15" fill="#050505"/>
+  <circle cx="214" cy="175" r="13" fill="#b7ff2a" opacity=".75"/>
+  <circle cx="274" cy="175" r="13" fill="#b7ff2a" opacity=".75"/>
+  <text x="240" y="390" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="42" font-weight="900">BS.</text>
+</svg>
