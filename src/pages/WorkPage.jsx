@@ -11,13 +11,15 @@ const featuredProject = {
   description:
     'A complete real business branding project including logo design, business collateral, promotional creatives, website layout, and motion preview.',
   image: '/assets/project1.png',
+  slug: '/work/raju-battery',
 }
 
 const projects = [
   {
     title: '01 Brand Identity & Business Collateral',
     meta: 'Branding • Print • Identity',
-    image: '/assets/project1.png',
+      image: '/assets/project1.png',
+      slug: '/work/raju-battery',
   },
   {
     title: '02 Streetwear Brand Identity',
@@ -91,9 +93,15 @@ export default function WorkPage() {
                 ))}
               </div>
               <p className="mt-5 text-sm leading-7 text-muted">{featuredProject.description}</p>
-              <button className="btn-primary mt-7 w-fit">
-                View Case Study <ArrowUpRight size={18} />
-              </button>
+              {featuredProject.slug ? (
+                <a href={featuredProject.slug} className="btn-primary mt-7 w-fit inline-flex items-center gap-2">
+                  View Case Study <ArrowUpRight size={18} />
+                </a>
+              ) : (
+                <button className="btn-primary mt-7 w-fit">
+                  View Case Study <ArrowUpRight size={18} />
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -103,13 +111,23 @@ export default function WorkPage() {
         <div className="section-label">Selected Projects</div>
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => (
-            <div key={project.title} className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5 backdrop-blur-xl">
-              <img src={project.image} alt={project.title} className="h-56 w-full object-cover" loading="lazy" />
-              <div className="p-5">
-                <h3 className="text-lg font-black leading-tight">{project.title}</h3>
-                <p className="mt-3 text-sm text-muted">{project.meta}</p>
+            project.slug ? (
+                <Link key={project.title} to={project.slug} className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5 backdrop-blur-xl block">
+                  <img src={project.image} alt={project.title} className="h-56 w-full object-cover" loading="lazy" />
+                  <div className="p-5">
+                    <h3 className="text-lg font-black leading-tight">{project.title}</h3>
+                    <p className="mt-3 text-sm text-muted">{project.meta}</p>
+                  </div>
+                </Link>
+            ) : (
+              <div key={project.title} className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5 backdrop-blur-xl">
+                <img src={project.image} alt={project.title} className="h-56 w-full object-cover" loading="lazy" />
+                <div className="p-5">
+                  <h3 className="text-lg font-black leading-tight">{project.title}</h3>
+                  <p className="mt-3 text-sm text-muted">{project.meta}</p>
+                </div>
               </div>
-            </div>
+            )
           ))}
         </div>
       </section>

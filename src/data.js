@@ -32,6 +32,7 @@ export const projects = [
     category: 'Branding',
     tags: ['Print', 'Digital'],
     image: '/assets/project1.png',
+    slug: '/work/raju-battery',
   },
   {
     title: 'Streetwear Brand Identity',

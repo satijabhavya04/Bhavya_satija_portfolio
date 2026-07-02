@@ -11,7 +11,7 @@ const createCards = [
 ]
 
 const projects = [
-  { id: '01', title: 'Raju Inverter Battery Motion Ad', image: '/assets/project1.png' },
+  { id: '01', title: 'Raju Inverter Battery Motion Ad', image: '/assets/project1.png', slug: '/work/raju-battery' },
   { id: '02', title: 'AXEN Drop 01 Motion Concept', image: '/assets/project2.png' },
   { id: '03', title: 'Love, Lies & A Fall Poster Motion', image: '/assets/project4.jpg' },
   { id: '04', title: 'AI Film Frame Motion Test', image: '/assets/project5.png' },
@@ -135,13 +135,23 @@ export default function MotionPage() {
         <div className="section-label">Featured Motion Projects</div>
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
           {projects.map((project) => (
-            <div key={project.id} className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5 backdrop-blur-xl">
-              <img src={project.image} alt={project.title} className="h-56 w-full object-cover" loading="lazy" />
-              <div className="p-4">
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-accent">{project.id}</p>
-                <h3 className="mt-2 text-base font-black leading-tight">{project.title}</h3>
+            project.slug ? (
+              <Link key={project.id} to={project.slug} className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5 backdrop-blur-xl block">
+                <img src={project.image} alt={project.title} className="h-56 w-full object-cover" loading="lazy" />
+                <div className="p-4">
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-accent">{project.id}</p>
+                  <h3 className="mt-2 text-base font-black leading-tight">{project.title}</h3>
+                </div>
+              </Link>
+            ) : (
+              <div key={project.id} className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5 backdrop-blur-xl">
+                <img src={project.image} alt={project.title} className="h-56 w-full object-cover" loading="lazy" />
+                <div className="p-4">
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-accent">{project.id}</p>
+                  <h3 className="mt-2 text-base font-black leading-tight">{project.title}</h3>
+                </div>
               </div>
-            </div>
+            )
           ))}
         </div>
       </section>

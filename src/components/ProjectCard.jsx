@@ -1,7 +1,8 @@
 import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export default function ProjectCard({ project, index }) {
-  return (
+  const card = (
     <article className="project-card group" style={{ animationDelay: `${index * 90}ms` }}>
       <div className="project-image">
         <img className="project-img" src={project.image} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} />
@@ -18,4 +19,14 @@ export default function ProjectCard({ project, index }) {
       </p>
     </article>
   )
+
+  if (project.slug) {
+    return (
+      <Link to={project.slug} className="block">
+        {card}
+      </Link>
+    )
+  }
+
+  return card
 }

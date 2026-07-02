@@ -63,10 +63,10 @@ export default function Navbar() {
           })}
         </div>
 
-        <a href="#contact" className="hidden items-center gap-3 rounded-full border border-accent/80 px-6 py-3 text-sm font-bold transition hover:bg-accent hover:text-black md:inline-flex">
+        <Link to="/lets-talk" className="hidden items-center gap-3 rounded-full border border-accent/80 px-6 py-3 text-sm font-bold transition hover:bg-accent hover:text-black md:inline-flex">
           Let&apos;s Talk
           <ArrowUpRight size={17} />
-        </a>
+        </Link>
 
         <button className="grid h-11 w-11 place-items-center rounded-full border border-line md:hidden" aria-label="Open navigation">
           <Menu size={21} />
