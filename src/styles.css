@@ -672,6 +672,196 @@ body::after {
   }
 }
 
+@media (max-width: 1023px) {
+  .hero-stage {
+    min-height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 0.75rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hero-stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .media-card {
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: min(82vw, 320px);
+    height: 220px;
+    min-height: 220px;
+    flex: 0 0 auto;
+    margin-right: 0.9rem;
+    scroll-snap-align: start;
+    transform: none !important;
+  }
+
+  .hero-card {
+    width: min(82vw, 320px);
+    height: 220px;
+    max-width: 320px;
+    max-height: 220px;
+  }
+
+  .projects-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .projects-marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .projects-grid {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+    padding-right: 0.25rem;
+  }
+
+  .project-card {
+    flex: 0 0 min(84vw, 320px);
+    max-width: min(84vw, 320px);
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-shell {
+    padding-inline: 1rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+
+  .hero-stage {
+    display: flex;
+    gap: 1rem;
+    min-height: 260px;
+    padding-bottom: 0.35rem;
+  }
+
+  .media-card,
+  .hero-card {
+    width: min(84vw, 300px);
+    height: 220px;
+    max-width: 300px;
+    max-height: 220px;
+    border-radius: 1rem;
+  }
+
+  .media-card {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin-right: 0;
+    padding: 1rem;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .media-card .absolute.inset-0 {
+    opacity: 0.95;
+  }
+
+  .hero-card::before,
+  .project-image::before,
+  .project-card,
+  .reel-tile,
+  .film-frame,
+  .play-button {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-card-a,
+  .hero-card-b,
+  .hero-card-c,
+  .hero-card-d,
+  .hero-card-e,
+  .hero-card-f {
+    inset: auto;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+  }
+
+  .hero-stage .media-card.is-active,
+  .hero-stage .media-card.is-inactive {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .projects-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 0.9rem;
+    width: max-content;
+    grid-template-columns: none;
+  }
+
+  .project-card {
+    flex: 0 0 min(84vw, 300px);
+    max-width: min(84vw, 300px);
+    min-width: min(84vw, 300px);
+  }
+
+  .section-shell {
+    padding-top: 1.4rem;
+    padding-bottom: 1.4rem;
+  }
+
+  .label-line,
+  .section-label {
+    font-size: 0.72rem;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 10.8vw, 3.4rem) !important;
+    line-height: 0.95;
+  }
+
+  .tool-chip {
+    width: 2.85rem;
+    height: 2.85rem;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  footer .profile-card {
+    width: min(100%, 120px);
+  }
+
+  footer .section-shell {
+    padding-inline: 1rem;
+  }
+
+  .reel-collage,
+  .film-strip,
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (min-width: 1024px) {
   #top {
     padding-bottom: 6rem;
