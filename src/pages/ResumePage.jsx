@@ -44,7 +44,7 @@ export default function ResumePage() {
               <h1 className="text-5xl font-black tracking-tight text-white sm:text-6xl lg:text-7xl">
                 Bhavya Satija.
               </h1>
-              <p className="text-[15px] font-semibold uppercase tracking-[0.12em] text-accent/90 md:text-[clamp(18px,1.5vw,28px)] md:tracking-[0.18em] md:whitespace-nowrap">
+              <p className="text-[15px] font-semibold uppercase tracking-[0.12em] text-accent/90 md:text-[clamp(18px,1.5vw,28px)] md:tracking-[0.18em] xl:whitespace-nowrap">
                 Graphic Designer • UI/UX Learner • Video Editor
               </p>
               <p className="max-w-2xl text-base leading-8 text-muted sm:text-lg">

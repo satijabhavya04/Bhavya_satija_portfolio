@@ -136,7 +136,7 @@ export default function BrandIdentityPage() {
             <p className="text-base leading-relaxed text-muted max-w-2xl mb-6">
               A selection of branding projects focused on creating consistent visual identities across print, digital, business communication, and real-world brand touchpoints.
             </p>
-            <div className="flex gap-6 text-sm text-white/70 mb-8">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70 mb-8">
               <div>02 PROJECTS</div>
               <div>BRANDING</div>
               <div>PRINT + DIGITAL</div>

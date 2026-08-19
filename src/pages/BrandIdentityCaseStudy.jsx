@@ -124,7 +124,7 @@ export default function BrandIdentityCaseStudy() {
 
           <div>
             <h4 className="text-xl font-black">COLOR LANGUAGE</h4>
-            <div className="mt-4 grid gap-3 grid-cols-5">
+            <div className="mt-4 grid gap-3 grid-cols-2 sm:grid-cols-5">
               <div className="rounded-[0.6rem] border border-white/10 p-6 bg-black flex items-center justify-center text-xs">#000000</div>
               <div className="rounded-[0.6rem] border border-white/10 p-6 bg-white/5 flex items-center justify-center text-xs">#FFFFFF</div>
               <div className="rounded-[0.6rem] border border-white/10 p-6" style={{background:'#b7ff2a'}}></div>

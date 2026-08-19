@@ -32,13 +32,14 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-night/70 backdrop-blur-xl">
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-night/70 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 sm:px-8 lg:px-16">
         <Link to="/" className="text-3xl font-black tracking-tight sm:text-4xl">
           BS<span className="text-accent">.</span>
         </Link>
 
-        <div className="hidden items-center gap-10 text-sm font-semibold md:flex">
+        <div className="hidden items-center gap-10 text-sm font-semibold lg:flex">
           {navItems.map((item) => {
             const active = isItemActive(item)
             const baseClasses = 'relative transition hover:text-accent'
@@ -68,14 +69,14 @@ export default function Navbar() {
           })}
         </div>
 
-        <Link to="/lets-talk" className="hidden items-center gap-3 rounded-full border border-accent/80 px-6 py-3 text-sm font-bold transition hover:bg-accent hover:text-black md:inline-flex">
+        <Link to="/lets-talk" className="hidden items-center gap-3 rounded-full border border-accent/80 px-6 py-3 text-sm font-bold transition hover:bg-accent hover:text-black lg:inline-flex">
           Let&apos;s Talk
           <ArrowUpRight size={17} />
         </Link>
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-line md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full border border-line lg:hidden"
           aria-label="Open navigation"
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
@@ -84,8 +85,9 @@ export default function Navbar() {
           <Menu size={21} />
         </button>
       </nav>
+      </header>
 
-      <div className={`fixed inset-0 z-40 transition duration-300 md:hidden ${isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!isMenuOpen}>
+      <div className={`fixed inset-0 z-40 transition duration-300 lg:hidden ${isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!isMenuOpen}>
         <button type="button" className={`absolute inset-0 bg-black/70 backdrop-blur-sm transition ${isMenuOpen ? 'opacity-100' : 'opacity-0'}`} onClick={() => setIsMenuOpen(false)} />
         <div id="mobile-navigation" className={`absolute right-0 top-0 flex h-full w-[84vw] max-w-[320px] flex-col gap-7 border-l border-white/10 bg-[#050505]/95 p-6 pt-8 shadow-[0_20px_90px_rgba(0,0,0,0.45)] backdrop-blur-2xl transition-transform duration-300 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
           <div className="flex items-center justify-between">
@@ -119,6 +121,6 @@ export default function Navbar() {
           </Link>
         </div>
       </div>
-    </header>
+    </>
   )
 }

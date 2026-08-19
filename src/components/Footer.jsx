@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="hidden h-full w-px bg-line lg:block" />
 
         <div className="relative overflow-hidden rounded-[1.35rem] border border-line bg-panel p-6 sm:p-8">
-          <Send className="absolute right-8 top-8 rotate-12 text-accent/90" size={80} strokeWidth={1.2} />
+          <Send className="footer-cta-icon absolute right-8 top-8 rotate-12 text-accent/90" size={80} strokeWidth={1.2} />
           <div className="section-label">Let&apos;s Work Together</div>
           <h2 className="mt-3 max-w-lg text-3xl font-black tracking-tight sm:text-4xl">Have a project in mind?</h2>
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted">

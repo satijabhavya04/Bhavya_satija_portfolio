@@ -1095,3 +1095,131 @@ body::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Responsive containment below the approved desktop layout. */
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .hero-stage {
+    display: flex;
+    min-height: 0;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 0.25rem 0.75rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hero-stage::-webkit-scrollbar,
+  .projects-marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-stage .media-card {
+    position: relative;
+    inset: auto !important;
+    flex: 0 0 min(82vw, 320px);
+    width: min(82vw, 320px);
+    height: 220px;
+    min-height: 220px;
+    margin: 0;
+    scroll-snap-align: start;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .projects-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+  }
+
+  .projects-grid {
+    width: max-content;
+    grid-template-columns: none;
+  }
+
+  .project-card {
+    min-width: min(84vw, 320px);
+    max-width: min(84vw, 320px);
+    scroll-snap-align: start;
+  }
+
+  .reel-collage,
+  .film-strip {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  main,
+  section,
+  header,
+  footer,
+  form,
+  .section-shell {
+    max-width: 100%;
+  }
+
+  .hero-stage .media-card {
+    flex-basis: min(84vw, 300px);
+    width: min(84vw, 300px);
+    height: 205px;
+    min-height: 205px;
+    animation: cardIn 800ms both ease, floatY 7s ease-in-out infinite !important;
+  }
+
+  .section-label,
+  .label-line {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .reel-collage,
+  .film-strip {
+    min-height: 0;
+  }
+
+  .footer-cta-icon {
+    right: 1rem;
+    top: 1rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    opacity: 0.28;
+  }
+
+  footer a,
+  footer p,
+  form input,
+  form textarea,
+  form select {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stage .media-card {
+    flex-basis: min(86vw, 280px);
+    width: min(86vw, 280px);
+    height: 190px;
+    min-height: 190px;
+  }
+
+  .section-shell {
+    padding-inline: 1rem;
+  }
+}
