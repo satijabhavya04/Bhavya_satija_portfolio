@@ -17,7 +17,7 @@ export default function RajuBatteryCaseStudy() {
           A full brand refresh, collateral set, website layout and motion preview for a real business client.
         </p>
         <div className="mt-8">
-          <img src="/reference/raju-battery-case-study-reference.png" alt="Raju case study hero" className="w-full rounded-[1rem] object-cover" loading="lazy" />
+          <img src="/assets/projects/Raju brand.png" alt="Raju case study hero" className="w-full rounded-[1rem] object-cover" loading="lazy" />
         </div>
       </header>
 

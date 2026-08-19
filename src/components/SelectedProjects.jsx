@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { projects } from '../data.js'
 import ProjectCard from './ProjectCard.jsx'
+import SlideshowProjectCard from './SlideshowProjectCard.jsx'
 
 export default function SelectedProjects() {
   return (
@@ -18,7 +19,11 @@ export default function SelectedProjects() {
       <div className="projects-marquee">
         <div className="projects-grid">
           {projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+            project.slideshow ? (
+              <SlideshowProjectCard key={project.title} project={project} index={index} images={project.slideshow} />
+            ) : (
+              <ProjectCard key={project.title} project={project} index={index} />
+            )
           ))}
         </div>
       </div>

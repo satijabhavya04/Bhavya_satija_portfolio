@@ -32,36 +32,35 @@ export const projects = [
     category: 'Branding',
     tags: ['Print', 'Digital'],
     image: '/assets/projects/brand-identity.jpg',
+    slug: '/work/brand-identity',
   },
   {
     title: 'Streetwear Brand Identity',
     category: 'Branding',
     tags: ['Packaging', 'Campaign'],
     image: '/assets/projects/streetwear.jpg',
-  },
-  {
-    title: 'UI/UX Website Concept',
-    category: 'UI/UX',
-    tags: ['Web Design', 'Prototyping'],
-    image: '/assets/projects/ui-concept.jpg',
+    slug: '/work/axen',
   },
   {
     title: 'Social Media & Poster Design',
     category: 'Social Media',
     tags: ['Posters', 'Ads'],
     image: '/assets/projects/poster-design.jpg',
+    slug: '/work/social-media',
   },
   {
     title: 'Motion Design / Video Editing',
     category: 'Editing',
     tags: ['Motion', 'Storytelling'],
     image: '/assets/projects/motion-editing.jpg',
+    slug: '/work/motion',
   },
   {
     title: 'AI Film Visual Development',
     category: 'AI',
     tags: ['Cinematic', 'Visuals'],
     image: '/assets/projects/ai-film.jpg',
+    slug: '/work/ai-film',
   },
 ]
 
