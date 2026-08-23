@@ -23,7 +23,7 @@ export default function AxenCaseStudy() {
       <header className="mx-auto max-w-[1200px] px-5 pt-28 pb-12 sm:px-8 lg:px-16">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] items-start">
           <div>
-            <div className="section-label">CASE STUDY / 02</div>
+           
             <h1 className="mt-4 text-5xl font-black leading-[0.95] sm:text-6xl lg:text-7xl">AXEN</h1>
             <h2 className="mt-2 text-xl font-semibold text-muted">STREETWEAR BRAND IDENTITY</h2>
             <p className="mt-6 max-w-2xl text-sm leading-7 text-muted">A focused brand identity and visual system crafted for a contemporary streetwear label — built to scale across apparel, packaging and digital touchpoints.</p>
@@ -47,17 +47,18 @@ export default function AxenCaseStudy() {
               </div>
             </div>
 
-            <div className="mt-6 flex gap-3">
-              <a className="btn-secondary">View Brand Identity</a>
-              <a className="btn-secondary">View Website</a>
-            </div>
+            
           </div>
 
           <div>
-            <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-              <Placeholder label="[ AXEN HERO IMAGE ]" style={{ minHeight: 420 }} />
-            </div>
-          </div>
+  <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
+    <img
+      src="/public/assets/streetwear brand identity/axen hero image.png"
+      alt="AXEN Streetwear Brand Identity"
+      className="w-full h-auto block"
+    />
+  </div>
+</div>
         </div>
       </header>
 
@@ -84,9 +85,17 @@ export default function AxenCaseStudy() {
             <p className="mt-4 text-sm text-muted">The visual direction balances high-contrast typography, minimal layouts and bold applications to create a brand that reads premium across physical and digital media.</p>
           </div>
           <div>
-            <Placeholder label="[ CREATIVE DIRECTION / VISUAL REFERENCE ]" style={{ minHeight: 340 }} />
-          </div>
-        </div>
+  <div>
+  <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
+    <img
+      src="/assets/streetwear brand identity/creative direction.png"
+      alt="AXEN creative direction visual reference"
+      className="w-full h-auto block"
+    />
+  </div>
+</div>
+</div>
+</div>
       </section>
 
       {/* THE AXEN IDENTITY */}
@@ -95,9 +104,22 @@ export default function AxenCaseStudy() {
         <p className="mt-3 text-sm text-muted">A compact identity system with flexible logo treatments designed for apparel and media-first campaigns.</p>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <Placeholder label="[ FINAL LOGO ]" style={{ minHeight: 300 }} />
-          <Placeholder label="[ LOGO APPLICATION ]" style={{ minHeight: 300 }} />
-        </div>
+  <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
+    <img
+      src="/assets/streetwear brand identity/final logo.png"
+      alt="AXEN final logo"
+      className="w-full h-auto block"
+    />
+  </div>
+
+  <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
+    <img
+      src="/assets/streetwear brand identity/logo application.png"
+      alt="AXEN logo application"
+      className="w-full h-auto block"
+    />
+  </div>
+</div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-5">
           <div className="rounded-[0.6rem] border border-white/10 p-3">Primary Logo</div>
@@ -114,8 +136,14 @@ export default function AxenCaseStudy() {
           <div>
             <h4 className="text-xl font-black">TYPE SYSTEM</h4>
             <div className="mt-4">
-              <Placeholder label="[ TYPOGRAPHY / TYPE SYSTEM IMAGE ]" style={{ minHeight: 240 }} />
-            </div>
+  <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
+    <img
+      src="/assets/streetwear brand identity/typography.png"
+      alt="AXEN typography type system"
+      className="w-full h-auto block"
+    />
+  </div>
+</div>
             <div className="mt-4 text-sm text-muted">
               <p><strong className="text-accent">Primary Typeface</strong> — Condensed Sans Display</p>
               <p className="mt-2"><strong className="text-accent">Secondary Typeface</strong> — Neutral Sans</p>
@@ -136,54 +164,127 @@ export default function AxenCaseStudy() {
       </section>
 
       {/* THE IDENTITY IN USE */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">THE IDENTITY IN USE</h3>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <Placeholder label="[ T-SHIRT / HOODIE MOCKUP ]" />
-          <Placeholder label="[ APPAREL DETAIL ]" />
-          <Placeholder label="[ PACKAGING ]" />
-          <Placeholder label="[ LABEL / TAG ]" />
-          <Placeholder label="[ BRAND APPLICATION ]" />
-        </div>
-      </section>
+     <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
+  <h3 className="text-2xl font-black">THE IDENTITY IN USE</h3>
 
+  <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+
+    {/* LEFT */}
+    <div className="rounded-[1.2rem] border border-white/5 overflow-hidden">
+      <img
+        src="/assets/streetwear brand identity/tshirt hoodie mockup.png"
+        alt="AXEN T-shirt and hoodie mockup"
+        className="w-full h-auto block"
+      />
+    </div>
+
+    {/* CENTER */}
+    <div className="rounded-[1rem] border border-white/5 overflow-hidden">
+      <img
+        src="/assets/streetwear brand identity/packaging.png"
+        alt="AXEN packaging"
+        className="w-full h-auto block"
+      />
+    </div>
+
+    {/* RIGHT */}
+    <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
+      <img
+        src="/assets/streetwear brand identity/label-tag.png"
+        alt="AXEN label and tag"
+        className="w-full h-auto block"
+      />
+    </div>
+
+  </div>
+</section>
       {/* CAMPAIGN / DROP 01 */}
       <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
         <h3 className="text-2xl font-black">CAMPAIGN / DROP 01</h3>
         <div className="mt-6">
-          <Placeholder label="[ CAMPAIGN HERO ]" style={{ minHeight: 360 }} />
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <Placeholder label="[ CAMPAIGN IMAGE 01 ]" />
-            <Placeholder label="[ CAMPAIGN IMAGE 02 ]" />
-            <Placeholder label="[ CAMPAIGN IMAGE 03 ]" />
-          </div>
+          <img
+  src="/assets/streetwear brand identity/campaign hero.png"
+  alt="AXEN campaign hero"
+  className="w-full h-auto block"
+/>
         </div>
       </section>
 
       {/* DIGITAL PRESENCE */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">DIGITAL PRESENCE</h3>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Placeholder label="[ INSTAGRAM POST ]" />
-          <Placeholder label="[ INSTAGRAM POST ]" />
-          <Placeholder label="[ STORY ASSET ]" />
-          <Placeholder label="[ CAMPAIGN POST ]" />
-          <Placeholder label="[ PROMOTIONAL CREATIVE ]" />
-          <Placeholder label="[ DIGITAL AD ]" />
-        </div>
-      </section>
+<section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
+  <h3 className="text-2xl font-black">DIGITAL PRESENCE</h3>
 
-      {/* DIGITAL EXPERIENCE */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">DIGITAL EXPERIENCE</h3>
-        <p className="mt-3 text-sm text-muted">Design direction and key screens imagined for the AXEN ecommerce and product showcase.</p>
-        <div className="mt-6 grid gap-4 lg:grid-cols-3">
-          <Placeholder label="[ AXEN WEBSITE HOMEPAGE ]" style={{ minHeight: 300 }} />
-          <Placeholder label="[ PRODUCT PAGE ]" style={{ minHeight: 180 }} />
-          <Placeholder label="[ MOBILE UI ]" style={{ minHeight: 180 }} />
-        </div>
-      </section>
+  <div className="mt-6 columns-1 gap-6 md:columns-2 lg:columns-3 lg:gap-8">
 
+    {/* INSTAGRAM POST 01 */}
+    <div className="mb-6 break-inside-avoid overflow-hidden rounded-[1.2rem] border border-white/10 lg:mb-8">
+      <img
+        src="/assets/streetwear brand identity/instagram post 01.png"
+        alt="AXEN Instagram post"
+        className="block h-auto w-full"
+      />
+    </div>
+
+    {/* INSTAGRAM POST 02 */}
+    <div className="mb-6 break-inside-avoid overflow-hidden rounded-[1.2rem] border border-white/10 lg:mb-8">
+      <img
+        src="/assets/streetwear brand identity/instagram post 02.png"
+        alt="AXEN Instagram post"
+        className="block h-auto w-full"
+      />
+    </div>
+
+    {/* STORY ASSET */}
+    <div className="mb-6 break-inside-avoid overflow-hidden rounded-[1.2rem] border border-white/10 lg:mb-8">
+      <img
+        src="/assets/streetwear brand identity/story.png"
+        alt="AXEN Instagram story asset"
+        className="block h-auto w-full"
+      />
+    </div>
+
+    {/* PROMOTIONAL CREATIVE */}
+    <div className="mb-6 break-inside-avoid overflow-hidden rounded-[1.2rem] border border-white/10 lg:mb-8">
+      <img
+        src="/assets/streetwear brand identity/promotional creative.png"
+        alt="AXEN promotional creative"
+        className="block h-auto w-full"
+      />
+    </div>
+
+  </div>
+</section>
+
+     {/* DIGITAL EXPERIENCE */}
+<section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
+  <h3 className="text-2xl font-black">DIGITAL EXPERIENCE</h3>
+
+  <p className="mt-3 text-sm text-muted">
+    Design direction and key screens imagined for the AXEN ecommerce and product showcase.
+  </p>
+
+  <div className="mt-6 grid items-end gap-6 lg:grid-cols-[2.2fr_1fr]">
+
+    {/* AXEN WEBSITE HOMEPAGE */}
+    <div className="overflow-hidden rounded-[1.2rem] border border-white/10">
+      <img
+        src="/assets/streetwear brand identity/webpage.png"
+        alt="AXEN website homepage"
+        className="block h-auto w-full"
+      />
+    </div>
+
+    {/* MOBILE UI */}
+    <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[1.2rem] border border-white/10">
+      <img
+        src="/assets/streetwear brand identity/mobile ui.png"
+        alt="AXEN mobile UI"
+        className="block h-auto w-full"
+      />
+    </div>
+
+  </div>
+</section>
       {/* UI/UX DESIGN PRINCIPLES */}
       <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
         <h3 className="text-2xl font-black">UI/UX DESIGN PRINCIPLES</h3>
@@ -219,33 +320,104 @@ export default function AxenCaseStudy() {
         </div>
       </section>
 
-      {/* AXEN IN MOTION */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">AXEN IN MOTION</h3>
-        <div className="mt-6">
-          <div className="relative rounded-[1.2rem] border border-white/10 overflow-hidden">
-            <Placeholder label="[ AXEN MOTION / VIDEO ]" style={{ minHeight: 360 }} />
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="rounded-full bg-white/10 p-4">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+     {/* AXEN IN MOTION */}
+<section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
+  <h3 className="text-2xl font-black">AXEN IN MOTION</h3>
+
+  <div className="mt-6">
+    <div className="relative overflow-hidden rounded-[1.2rem] border border-white/10">
+
+      <video
+        src="/assets/streetwear brand identity/axen motion.mp4"
+        className="block h-auto w-full"
+        controls
+        playsInline
+        preload="metadata"
+      />
+
+    </div>
+  </div>
+</section>
 
       {/* SELECTED EXECUTIONS */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">SELECTED EXECUTIONS</h3>
-        <div className="mt-6 flex gap-4 overflow-x-auto py-3">
-          <div className="min-w-[220px] rounded-[0.8rem] border border-white/10 p-4">BRAND IDENTITY</div>
-          <div className="min-w-[220px] rounded-[0.8rem] border border-white/10 p-4">STREETWEAR CAMPAIGN</div>
-          <div className="min-w-[220px] rounded-[0.8rem] border border-white/10 p-4">APPAREL</div>
-          <div className="min-w-[220px] rounded-[0.8rem] border border-white/10 p-4">DIGITAL CREATIVE</div>
-          <div className="min-w-[220px] rounded-[0.8rem] border border-white/10 p-4">WEBSITE</div>
-          <div className="min-w-[220px] rounded-[0.8rem] border border-white/10 p-4">MOTION</div>
-        </div>
-      </section>
+<section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
+  <div className="flex items-end justify-between gap-6">
+    <div>
+      <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted">
+        Selected Work
+      </p>
+      <h3 className="mt-2 text-2xl font-black">SELECTED EXECUTIONS</h3>
+    </div>
+
+    <span className="hidden text-xs uppercase tracking-[0.15em] text-muted sm:block">
+      06 Applications
+    </span>
+  </div>
+
+  <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+    <div className="group flex min-h-[110px] flex-col justify-between rounded-[1rem] border border-white/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div className="flex items-start justify-between">
+        <span className="text-xs text-muted">01</span>
+        <span className="text-sm opacity-40 transition-transform duration-300 group-hover:translate-x-1">
+          ↗
+        </span>
+      </div>
+      <p className="mt-8 text-sm font-bold tracking-wide">BRAND IDENTITY</p>
+    </div>
+
+    <div className="group flex min-h-[110px] flex-col justify-between rounded-[1rem] border border-white/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div className="flex items-start justify-between">
+        <span className="text-xs text-muted">02</span>
+        <span className="text-sm opacity-40 transition-transform duration-300 group-hover:translate-x-1">
+          ↗
+        </span>
+      </div>
+      <p className="mt-8 text-sm font-bold tracking-wide">STREETWEAR CAMPAIGN</p>
+    </div>
+
+    <div className="group flex min-h-[110px] flex-col justify-between rounded-[1rem] border border-white/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div className="flex items-start justify-between">
+        <span className="text-xs text-muted">03</span>
+        <span className="text-sm opacity-40 transition-transform duration-300 group-hover:translate-x-1">
+          ↗
+        </span>
+      </div>
+      <p className="mt-8 text-sm font-bold tracking-wide">APPAREL</p>
+    </div>
+
+    <div className="group flex min-h-[110px] flex-col justify-between rounded-[1rem] border border-white/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div className="flex items-start justify-between">
+        <span className="text-xs text-muted">04</span>
+        <span className="text-sm opacity-40 transition-transform duration-300 group-hover:translate-x-1">
+          ↗
+        </span>
+      </div>
+      <p className="mt-8 text-sm font-bold tracking-wide">DIGITAL CREATIVE</p>
+    </div>
+
+    <div className="group flex min-h-[110px] flex-col justify-between rounded-[1rem] border border-white/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div className="flex items-start justify-between">
+        <span className="text-xs text-muted">05</span>
+        <span className="text-sm opacity-40 transition-transform duration-300 group-hover:translate-x-1">
+          ↗
+        </span>
+      </div>
+      <p className="mt-8 text-sm font-bold tracking-wide">WEBSITE</p>
+    </div>
+
+    <div className="group flex min-h-[110px] flex-col justify-between rounded-[1rem] border border-white/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div className="flex items-start justify-between">
+        <span className="text-xs text-muted">06</span>
+        <span className="text-sm opacity-40 transition-transform duration-300 group-hover:translate-x-1">
+          ↗
+        </span>
+      </div>
+      <p className="mt-8 text-sm font-bold tracking-wide">MOTION</p>
+    </div>
+
+  </div>
+</section>
 
       {/* FROM IDEA TO IDENTITY */}
       <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">

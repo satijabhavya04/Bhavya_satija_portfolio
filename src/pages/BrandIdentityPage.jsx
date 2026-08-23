@@ -1,85 +1,309 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 
+/* =========================================================
+   HERO IMAGES
+   ========================================================= */
+
 const heroImages = [
-  { src: '/assets/projects/Raju brand.png', alt: 'Raju Inverter Battery brand presentation' },
-  { src: '/assets/projects/sethi brother brand full/primary brand visual.png', alt: 'Sethi Brothers brand presentation' },
+  {
+    src: '/assets/projects/hero image.png',
+    alt: 'Raju Inverter Battery brand presentation',
+  },
+  
 ]
 
-function BrandAssetCard({ src, alt, size = 'large', fit = 'contain' }) {
+/* =========================================================
+   BRAND ASSET CARD
+   ========================================================= */
+
+function BrandAssetCard({
+  src,
+  alt,
+  size = 'large',
+  fit = 'contain',
+}) {
   const heightMap = {
+    extralarge: 'min-h-[420px]',
     large: 'h-96',
     medium: 'h-64',
     small: 'h-48',
   }
-  const fitClass = fit === 'cover' ? 'object-cover' : 'object-contain'
 
-  return <img src={src} alt={alt} className={`w-full ${heightMap[size]} ${fitClass} bg-black`} loading="lazy" />
+  const fitClass =
+    fit === 'cover'
+      ? 'object-cover'
+      : 'object-contain'
+
+  return (
+    <div
+      className={`relative w-full ${
+        heightMap[size] || heightMap.large
+      } overflow-hidden bg-black`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        className={`absolute inset-0 w-full h-full ${fitClass}`}
+        loading="lazy"
+        draggable="false"
+      />
+    </div>
+  )
 }
 
-function ProjectCard({ number, category, title, subtitle, description }) {
+/* =========================================================
+   PREMIUM GALLERY MOTION CARD
+   ========================================================= */
+
+function GalleryMotionCard({
+  src,
+  alt,
+  size = 'large',
+  fit = 'contain',
+  className = '',
+}) {
+  const cardRef = useRef(null)
+
+  const handleMouseMove = (event) => {
+    if (window.innerWidth < 768) return
+
+    const card = cardRef.current
+
+    if (!card) return
+
+    const rect = card.getBoundingClientRect()
+
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+
+    const centerX = rect.width / 2
+    const centerY = rect.height / 2
+
+    const rotateX =
+      ((y - centerY) / centerY) * -2
+
+    const rotateY =
+      ((x - centerX) / centerX) * 2
+
+    card.style.setProperty(
+      '--rotate-x',
+      `${rotateX}deg`
+    )
+
+    card.style.setProperty(
+      '--rotate-y',
+      `${rotateY}deg`
+    )
+
+    card.style.setProperty(
+      '--mouse-x',
+      `${x}px`
+    )
+
+    card.style.setProperty(
+      '--mouse-y',
+      `${y}px`
+    )
+  }
+
+  const handleMouseLeave = () => {
+    const card = cardRef.current
+
+    if (!card) return
+
+    card.style.setProperty(
+      '--rotate-x',
+      '0deg'
+    )
+
+    card.style.setProperty(
+      '--rotate-y',
+      '0deg'
+    )
+  }
+
+  return (
+    <div
+      ref={cardRef}
+      className={`gallery-motion-card ${className}`}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="gallery-motion-inner">
+        <BrandAssetCard
+          src={src}
+          alt={alt}
+          size={size}
+          fit={fit}
+        />
+      </div>
+
+      <div
+        className="gallery-motion-light"
+        aria-hidden="true"
+      />
+    </div>
+  )
+}
+
+/* =========================================================
+   PROJECT CARD
+   ========================================================= */
+
+function ProjectCard({
+  number,
+  category,
+  title,
+  subtitle,
+  description,
+}) {
   return (
     <div className="mt-12">
-      <div className="text-white/70 text-sm uppercase tracking-wider mb-3">{number}</div>
-      <div className="text-white/70 text-xs uppercase tracking-widest mb-6">{category}</div>
-      <h2 className="text-4xl sm:text-5xl font-black mb-3 leading-tight">{title}</h2>
-      <p className="text-lg font-semibold text-white/70 mb-6">{subtitle}</p>
-      <p className="text-sm leading-relaxed text-muted max-w-2xl">{description}</p>
+      <div className="text-white/60 text-sm uppercase tracking-wider mb-3">
+        {number}
+      </div>
+
+      <div className="text-white/50 text-xs uppercase tracking-[0.18em] mb-6">
+        {category}
+      </div>
+
+      <h2 className="text-4xl sm:text-5xl font-black mb-3 leading-[0.95]">
+        {title}
+      </h2>
+
+      <p className="text-lg font-semibold text-white/70 mb-6">
+        {subtitle}
+      </p>
+
+      <p className="text-sm leading-relaxed text-muted max-w-2xl">
+        {description}
+      </p>
     </div>
   )
 }
 
-function ProjectInfoRow({ role, scope, year, deliverables }) {
+/* =========================================================
+   PROJECT INFO ROW
+   ========================================================= */
+
+function ProjectInfoRow({
+  role,
+  scope,
+  year,
+  deliverables,
+}) {
   return (
-    <div className="mt-8 grid gap-6 sm:grid-cols-4 py-8 border-y border-white/10">
+    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 py-8 border-y border-white/10">
       <div>
-        <div className="text-xs text-white/70 uppercase tracking-wider mb-2">Role</div>
-        <div className="font-semibold text-sm">{role}</div>
+        <div className="text-xs text-white/50 uppercase tracking-wider mb-2">
+          Role
+        </div>
+
+        <div className="font-semibold text-sm">
+          {role}
+        </div>
       </div>
+
       <div>
-        <div className="text-xs text-white/70 uppercase tracking-wider mb-2">Scope</div>
-        <div className="font-semibold text-sm">{scope}</div>
+        <div className="text-xs text-white/50 uppercase tracking-wider mb-2">
+          Scope
+        </div>
+
+        <div className="font-semibold text-sm">
+          {scope}
+        </div>
       </div>
+
       <div>
-        <div className="text-xs text-white/70 uppercase tracking-wider mb-2">Year</div>
-        <div className="font-semibold text-sm">{year}</div>
+        <div className="text-xs text-white/50 uppercase tracking-wider mb-2">
+          Year
+        </div>
+
+        <div className="font-semibold text-sm">
+          {year}
+        </div>
       </div>
+
       <div>
-        <div className="text-xs text-white/70 uppercase tracking-wider mb-2">Deliverables</div>
-        <div className="font-semibold text-sm">{deliverables}</div>
+        <div className="text-xs text-white/50 uppercase tracking-wider mb-2">
+          Deliverables
+        </div>
+
+        <div className="font-semibold text-sm leading-relaxed">
+          {deliverables}
+        </div>
       </div>
     </div>
   )
 }
 
-function ProjectsSlideshow() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+/* =========================================================
+   HERO SLIDESHOW
+   ========================================================= */
+
+function HeroSlideshow() {
+  const [currentImageIndex, setCurrentImageIndex] =
+    useState(0)
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length)
-    }, 3000)
+      setCurrentImageIndex((prev) => {
+        return (prev + 1) % heroImages.length
+      })
+    }, 3500)
 
     return () => clearInterval(interval)
   }, [])
 
   return (
-    <div className="relative rounded-[1.2rem] border border-white/10 overflow-hidden">
-      <div className="relative w-full h-96">
-        {heroImages.map((image, idx) => (
+    <div className="brand-hero-slideshow">
+      <div className="brand-hero-image-wrap">
+        {heroImages.map((image, index) => (
           <img
-            key={idx}
+            key={image.src}
             src={image.src}
             alt={image.alt}
-            loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{
-              opacity: idx === currentImageIndex ? 1 : 0,
-              transition: 'opacity 800ms ease-in-out',
-            }}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            className={`brand-hero-image ${
+              index === currentImageIndex
+                ? 'is-visible'
+                : ''
+            }`}
+            draggable="false"
+          />
+        ))}
+
+        <div
+          className="brand-hero-overlay"
+          aria-hidden="true"
+        />
+
+        <div
+          className="brand-hero-border"
+          aria-hidden="true"
+        />
+      </div>
+
+      <div className="brand-hero-dots">
+        {heroImages.map((image, index) => (
+          <button
+            key={image.src}
+            type="button"
+            aria-label={`Show brand image ${
+              index + 1
+            }`}
+            onClick={() =>
+              setCurrentImageIndex(index)
+            }
+            className={`brand-hero-dot ${
+              index === currentImageIndex
+                ? 'is-active'
+                : ''
+            }`}
           />
         ))}
       </div>
@@ -87,122 +311,142 @@ function ProjectsSlideshow() {
   )
 }
 
-function HeroSlideshow() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+/* =========================================================
+   BRAND SYSTEM CARD
+   ========================================================= */
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length)
-    }, 3500)
-
-    return () => clearInterval(interval)
-  }, [])
-
+function BrandSystemCard({
+  number,
+  title,
+  description,
+}) {
   return (
-    <div className="relative rounded-[1.2rem] border border-white/10 overflow-hidden">
-      {heroImages.map((image, idx) => (
-        <img
-          key={image.src}
-          src={image.src}
-          alt={image.alt}
-          loading={idx === 0 ? 'eager' : 'lazy'}
-          className={idx === 0 ? 'w-full h-auto object-cover' : 'absolute inset-0 w-full h-full object-cover'}
-          style={{
-            opacity: idx === currentImageIndex ? 1 : 0,
-            transition: 'opacity 800ms ease-in-out',
-          }}
-        />
-      ))}
-      <div className="absolute inset-0 border border-accent/20 rounded-[1.2rem] pointer-events-none" />
+    <div className="brand-system-item">
+      <div className="text-accent font-black text-lg mb-3">
+        {number}
+      </div>
+
+      <h4 className="font-black mb-2">
+        {title}
+      </h4>
+
+      <p className="text-sm text-muted leading-relaxed">
+        {description}
+      </p>
     </div>
   )
 }
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
 
 export default function BrandIdentityPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-night text-white">
       <div className="site-glow" />
+
       <Navbar />
 
-      {/* HERO */}
+      {/* =====================================================
+          HERO
+          ===================================================== */}
+
       <section className="mx-auto max-w-[1200px] px-5 pt-24 pb-16 sm:px-8 lg:px-16">
-        <div className="grid gap-12 lg:grid-cols-[1fr_0.95fr] items-start">
+        <div className="grid gap-12 lg:grid-cols-[1fr_0.95fr] items-center">
+
+          {/* LEFT CONTENT */}
+
           <div>
-            <div className="section-label mb-6">BRAND IDENTITY / SELECTED WORK</div>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-[0.95] mb-4">
+            <div className="section-label mb-6">
+              BRAND IDENTITY / SELECTED WORK
+            </div>
+
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-[0.92] mb-6">
               Building Brands{' '}
-              <span className="text-accent">Beyond the Logo.</span>
+              <span className="text-accent">
+                Beyond the Logo.
+              </span>
             </h1>
-            <p className="text-base leading-relaxed text-muted max-w-2xl mb-6">
-              A selection of branding projects focused on creating consistent visual identities across print, digital, business communication, and real-world brand touchpoints.
+
+            <p className="text-base leading-relaxed text-muted max-w-2xl mb-7">
+              A selection of branding projects focused
+              on creating consistent visual identities
+              across print, digital, business
+              communication, and real-world brand
+              touchpoints.
             </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70 mb-8">
-              <div>02 PROJECTS</div>
-              <div>BRANDING</div>
-              <div>PRINT + DIGITAL</div>
+
+            <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs sm:text-sm text-white/60 uppercase tracking-wider">
+              <div>02 Projects</div>
+              <div>Branding</div>
+              <div>Print + Digital</div>
               <div>2026</div>
             </div>
-            <a href="#projects" className="btn-secondary w-fit">
-              Explore Projects <ArrowUpRight size={18} />
-            </a>
           </div>
 
-          <div className="mt-6 lg:mt-0">
+          {/* HERO IMAGE */}
+
+          <div className="mt-2 lg:mt-0">
             <HeroSlideshow />
           </div>
         </div>
       </section>
 
-      {/* DESIGN APPROACH */}
+      {/* =====================================================
+          DESIGN APPROACH
+          ===================================================== */}
+
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:px-16">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-2">
+
           <div>
-            <div className="section-label mb-6">DESIGN APPROACH</div>
-            <h2 className="text-4xl font-black leading-tight mb-6">
-              Identity is a System,<br />Not Just a Logo.
+            <div className="section-label mb-6">
+              DESIGN APPROACH
+            </div>
+
+            <h2 className="text-4xl sm:text-5xl font-black leading-[0.95] mb-6">
+              Identity is a System,
+              <br />
+              Not Just a Logo.
             </h2>
-            <p className="text-sm leading-relaxed text-muted">
-              Every brand identity is designed as a connected visual system — from the logo and typography to stationery, promotional material, digital touchpoints, and everyday brand communication.
+
+            <p className="text-sm leading-relaxed text-muted max-w-xl">
+              Every brand identity is designed as a
+              connected visual system — from the logo
+              and typography to stationery,
+              promotional material, digital
+              touchpoints, and everyday brand
+              communication.
             </p>
           </div>
 
-          <div className="grid gap-6">
-            <div className="rounded-[1rem] border border-white/10 p-6 bg-white/5">
-              <div className="text-accent font-black text-lg mb-3">01</div>
-              <h4 className="font-black mb-2">Consistency</h4>
-              <p className="text-sm text-muted">A recognizable visual language across every touchpoint.</p>
-            </div>
-            <div className="rounded-[1rem] border border-white/10 p-6 bg-white/5">
-              <div className="text-accent font-black text-lg mb-3">02</div>
-              <h4 className="font-black mb-2">Clarity</h4>
-              <p className="text-sm text-muted">Design that communicates the brand quickly and clearly.</p>
-            </div>
-            <div className="rounded-[1rem] border border-white/10 p-6 bg-white/5">
-              <div className="text-accent font-black text-lg mb-3">03</div>
-              <h4 className="font-black mb-2">Application</h4>
-              <p className="text-sm text-muted">Identity systems designed to work in real-world situations.</p>
-            </div>
+          <div className="grid gap-4">
+            <BrandSystemCard
+              number="01"
+              title="Consistency"
+              description="A recognizable visual language across every touchpoint."
+            />
+
+            <BrandSystemCard
+              number="02"
+              title="Clarity"
+              description="Design that communicates the brand quickly and clearly."
+            />
+
+            <BrandSystemCard
+              number="03"
+              title="Application"
+              description="Identity systems designed to work in real-world situations."
+            />
           </div>
         </div>
       </section>
 
-      {/* FEATURED PROJECTS INTRO */}
-      <section id="projects" className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:px-16">
-        <div className="section-label mb-6">SELECTED PROJECTS</div>
-        <h2 className="text-5xl font-black leading-tight mb-4">
-          Two Brands.<br />Two Visual Systems.
-        </h2>
-        <p className="text-base text-muted max-w-2xl">
-          Explore the branding work created for businesses with different audiences, contexts, and visual requirements.
-        </p>
-      </section>
+      {/* =====================================================
+          PROJECT 01 — RAJU
+          ===================================================== */}
 
-      {/* PROJECTS IMAGE AREA SLIDESHOW */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-16 sm:px-8 lg:px-16">
-        <ProjectsSlideshow />
-      </section>
-
-      {/* PROJECT 01: RAJU */}
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:px-16">
         <ProjectCard
           number="01"
@@ -212,8 +456,15 @@ export default function BrandIdentityPage() {
           description="A complete visual identity project developed for a local inverter battery business, covering the brand mark, stationery, business collateral, promotional communication, digital presence, and supporting visual assets."
         />
 
-        <div className="mt-8">
-          <img src="/assets/projects/Raju brand.png" alt="Raju Inverter Battery project hero" className="w-full rounded-[1.2rem] object-cover" loading="lazy" />
+        {/* HERO IMAGE */}
+
+        <div className="mt-8 brand-project-hero">
+          <img
+            src="/assets/projects/Raju brand.png"
+            alt="Raju Inverter Battery project hero"
+            loading="lazy"
+            draggable="false"
+          />
         </div>
 
         <ProjectInfoRow
@@ -223,74 +474,134 @@ export default function BrandIdentityPage() {
           deliverables="Logo · Stationery · Business Collateral · Digital Assets"
         />
 
-        {/* Raju Gallery */}
+        {/* =================================================
+            RAJU GALLERY
+            ================================================= */}
+
         <div className="mt-12">
-          <div className="grid gap-6">
-            <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-              <BrandAssetCard src="/assets/projects/Raju brand all/logo.png" alt="Raju Inverter Battery logo system" size="large" />
+
+          {/* LOGO */}
+
+          <div className="gallery-reveal gallery-reveal-delay-1 mb-6">
+            <GalleryMotionCard
+              src="/assets/projects/Raju brand all/logo.png"
+              alt="Raju Inverter Battery logo system"
+              size="extralarge"
+              fit="contain"
+            />
+          </div>
+
+          {/* COLLATERAL + PROMOTIONAL */}
+
+          <div className="grid gap-6 lg:grid-cols-3">
+
+            <div className="gallery-reveal gallery-reveal-delay-2 lg:col-span-2">
+              <GalleryMotionCard
+                src="/assets/projects/Raju brand all/business collateral presentation.png"
+                alt="Raju business collateral and stationery"
+                size="extralarge"
+                fit="contain"
+              />
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-3">
-              <div className="lg:col-span-2 rounded-[1.2rem] border border-white/10 overflow-hidden">
-                <BrandAssetCard src="/assets/projects/Raju brand all/business collateral presentation.png" alt="Raju business collateral and stationery" size="medium" />
-              </div>
-              <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-                <BrandAssetCard src="/assets/projects/Raju brand all/promotional design.png" alt="Raju promotional design" size="medium" />
-              </div>
+            <div className="gallery-reveal gallery-reveal-delay-3">
+              <GalleryMotionCard
+                src="/assets/projects/Raju brand all/promotional design.png"
+                alt="Raju promotional design"
+                size="extralarge"
+                fit="contain"
+              />
+            </div>
+          </div>
+
+          {/* BUSINESS CARD + WEBSITE */}
+
+          <div className="grid gap-6 lg:grid-cols-2 mt-6">
+
+            <div className="gallery-reveal gallery-reveal-delay-2">
+              <GalleryMotionCard
+                src="/assets/projects/Raju brand all/business card.png"
+                alt="Raju business card"
+                size="extralarge"
+                fit="contain"
+              />
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
-              <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-                <BrandAssetCard src="/assets/projects/Raju brand all/business card.png" alt="Raju business card" size="medium" />
-              </div>
-              <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-                <BrandAssetCard src="/assets/projects/Raju brand all/digital website visual.png" alt="Raju digital website visual" size="medium" />
-              </div>
+            <div className="gallery-reveal gallery-reveal-delay-3">
+              <GalleryMotionCard
+                src="/assets/projects/Raju brand all/digital website visual.png"
+                alt="Raju digital website visual"
+                size="extralarge"
+                fit="contain"
+              />
             </div>
           </div>
         </div>
 
-        {/* Raju Brand System */}
-        <div className="mt-12 rounded-[1.2rem] border border-white/10 bg-white/5 p-8 backdrop-blur-xl">
-          <h3 className="text-2xl font-black mb-8">The Brand System</h3>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">
-            <div>
-              <div className="text-xs text-white/70 uppercase tracking-wider mb-3">Logo</div>
-              <p className="text-sm text-muted">Primary identity mark</p>
-            </div>
-            <div>
-              <div className="text-xs text-white/70 uppercase tracking-wider mb-3">Color</div>
-              <p className="text-sm text-muted">Brand color system</p>
-            </div>
-            <div>
-              <div className="text-xs text-white/70 uppercase tracking-wider mb-3">Type</div>
-              <p className="text-sm text-muted">Typography system</p>
-            </div>
-            <div>
-              <div className="text-xs text-white/70 uppercase tracking-wider mb-3">Application</div>
-              <p className="text-sm text-muted">Print + Digital touchpoints</p>
-            </div>
+        {/* =================================================
+            RAJU BRAND SYSTEM
+            ================================================= */}
+
+        <div className="brand-system-panel mt-12">
+          <h3 className="text-2xl font-black mb-8">
+            The Brand System
+          </h3>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <BrandSystemCard
+              number="01"
+              title="Logo"
+              description="Primary identity mark"
+            />
+
+            <BrandSystemCard
+              number="02"
+              title="Color"
+              description="Brand color system"
+            />
+
+            <BrandSystemCard
+              number="03"
+              title="Type"
+              description="Typography system"
+            />
+
+            <BrandSystemCard
+              number="04"
+              title="Application"
+              description="Print + Digital touchpoints"
+            />
           </div>
-          <Link to="/work/raju-battery" className="btn-secondary w-fit">
-            View Full Case Study <ArrowUpRight size={18} />
-          </Link>
         </div>
       </section>
 
-      {/* TRANSITION */}
+      {/* =====================================================
+          TRANSITION
+          ===================================================== */}
+
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:px-16">
-        <div className="border-t border-white/10 pt-16">
-          <h2 className="text-3xl sm:text-4xl font-black leading-tight mb-4">
-            FROM LOCAL BUSINESS<br />
+        <div className="brand-transition">
+          <div className="section-label mb-6">
+            NEXT PROJECT
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-black leading-[0.95] mb-5">
+            FROM LOCAL BUSINESS
+            <br />
             TO WHOLESALE BRAND
           </h2>
+
           <p className="text-sm text-muted max-w-2xl">
-            A different business context requires a different visual language.
+            A different business context requires a
+            different visual language.
           </p>
         </div>
       </section>
 
-      {/* PROJECT 02: SETHI BROTHERS */}
+      {/* =====================================================
+          PROJECT 02 — SETHI BROTHERS
+          ===================================================== */}
+
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:px-16">
         <ProjectCard
           number="02"
@@ -300,8 +611,15 @@ export default function BrandIdentityPage() {
           description="A branding project developed for Sethi Brothers, focusing on creating a professional and consistent visual presence across business communication and brand applications."
         />
 
-        <div className="mt-8">
-          <img src="/assets/projects/sethi brother brand full/primary brand visual.png" alt="Sethi Brothers primary brand visual" className="w-full rounded-[1.2rem] object-cover" loading="lazy" />
+        {/* HERO */}
+
+        <div className="mt-8 brand-project-hero">
+          <img
+            src="/assets/projects/sethi brother brand full/primary brand visual.png"
+            alt="Sethi Brothers primary brand visual"
+            loading="lazy"
+            draggable="false"
+          />
         </div>
 
         <ProjectInfoRow
@@ -311,60 +629,128 @@ export default function BrandIdentityPage() {
           deliverables="Logo · Brand Guidelines · Business Collateral"
         />
 
-        {/* Sethi Gallery */}
+        {/* =================================================
+            SETHI GALLERY
+            ================================================= */}
+
         <div className="mt-12">
-          <div className="grid gap-6">
-            <div className="grid gap-6 lg:grid-cols-2">
-              <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-                <BrandAssetCard src="/assets/projects/sethi brother brand full/logo.png" alt="Sethi Brothers logo identity" size="medium" />
-              </div>
-              <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-                <BrandAssetCard src="/assets/projects/sethi brother brand full/primary brand visual.png" alt="Sethi Brothers primary brand visual" size="medium" />
-              </div>
+
+          {/* LOGO */}
+
+          <div className="gallery-reveal gallery-reveal-delay-1 mb-8">
+            <GalleryMotionCard
+              src="/assets/projects/sethi brother brand full/logo.png"
+              alt="Sethi Brothers logo identity"
+              size="extralarge"
+              fit="contain"
+            />
+          </div>
+
+          {/* SUPPORTING ASSETS */}
+
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+
+            <div className="gallery-reveal gallery-reveal-delay-2 lg:col-span-5">
+              <GalleryMotionCard
+                src="/assets/projects/sethi brother brand full/business collatoral.png"
+                alt="Sethi Brothers business collateral"
+                size="large"
+                fit="contain"
+              />
+            </div>
+
+            <div className="gallery-reveal gallery-reveal-delay-3 lg:col-span-4">
+              <GalleryMotionCard
+                src="/assets/projects/sethi brother brand full/social media.png"
+                alt="Sethi Brothers social media"
+                size="large"
+                fit="contain"
+              />
+            </div>
+
+            <div className="gallery-reveal gallery-reveal-delay-4 lg:col-span-3">
+              <GalleryMotionCard
+                src="/assets/projects/sethi brother brand full/thank you post.png"
+                alt="Sethi Brothers thank you post"
+                size="large"
+                fit="contain"
+              />
             </div>
           </div>
         </div>
 
-        {/* Sethi Brand System */}
-        <div className="mt-12 rounded-[1.2rem] border border-white/10 bg-white/5 p-8 backdrop-blur-xl">
-          <h3 className="text-2xl font-black mb-8">The Brand System</h3>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">
-            <div>
-              <div className="text-xs text-white/70 uppercase tracking-wider mb-3">Logo</div>
-              <p className="text-sm text-muted">Primary identity mark</p>
-            </div>
-            <div>
-              <div className="text-xs text-white/70 uppercase tracking-wider mb-3">Color</div>
-              <p className="text-sm text-muted">Brand color system</p>
-            </div>
-            <div>
-              <div className="text-xs text-white/70 uppercase tracking-wider mb-3">Type</div>
-              <p className="text-sm text-muted">Typography system</p>
-            </div>
-            <div>
-              <div className="text-xs text-white/70 uppercase tracking-wider mb-3">Application</div>
-              <p className="text-sm text-muted">Business communication</p>
-            </div>
+        {/* =================================================
+            SETHI BRAND SYSTEM
+            ================================================= */}
+
+        <div className="brand-system-panel mt-12">
+          <h3 className="text-2xl font-black mb-8">
+            The Brand System
+          </h3>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <BrandSystemCard
+              number="01"
+              title="Logo"
+              description="Primary identity mark"
+            />
+
+            <BrandSystemCard
+              number="02"
+              title="Color"
+              description="Brand color system"
+            />
+
+            <BrandSystemCard
+              number="03"
+              title="Type"
+              description="Typography system"
+            />
+
+            <BrandSystemCard
+              number="04"
+              title="Application"
+              description="Business communication"
+            />
           </div>
-          <Link to="/work/sethi-brothers" className="btn-secondary w-fit">
-            View Full Case Study <ArrowUpRight size={18} />
-          </Link>
         </div>
       </section>
 
-      {/* COMPARISON / DESIGN THINKING */}
+      {/* =====================================================
+          COMPARISON / DESIGN THINKING
+          ===================================================== */}
+
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:px-16">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div className="rounded-[1.2rem] border border-white/10 bg-white/5 p-8">
-            <h3 className="font-black text-xl mb-6">RAJU INVERTER BATTERY</h3>
-            <div className="space-y-4">
+        <div className="grid gap-6 lg:grid-cols-2">
+
+          {/* RAJU */}
+
+          <div className="comparison-card">
+            <div className="section-label mb-6">
+              PROJECT 01
+            </div>
+
+            <h3 className="font-black text-xl mb-7">
+              RAJU INVERTER BATTERY
+            </h3>
+
+            <div className="space-y-6">
               <div>
-                <div className="text-xs text-white/70 uppercase tracking-wider mb-2">Context</div>
-                <p className="text-sm font-semibold">Local business</p>
+                <div className="text-xs text-white/50 uppercase tracking-wider mb-2">
+                  Context
+                </div>
+
+                <p className="text-sm font-semibold">
+                  Local business
+                </p>
               </div>
+
               <div>
-                <div className="text-xs text-white/70 uppercase tracking-wider mb-2">Design Focus</div>
-                <ul className="text-sm text-muted space-y-1">
+                <div className="text-xs text-white/50 uppercase tracking-wider mb-3">
+                  Design Focus
+                </div>
+
+                <ul className="text-sm text-muted space-y-2">
                   <li>• Trust & Recognition</li>
                   <li>• Professional presence</li>
                   <li>• Digital + print consistency</li>
@@ -373,16 +759,34 @@ export default function BrandIdentityPage() {
             </div>
           </div>
 
-          <div className="rounded-[1.2rem] border border-white/10 bg-white/5 p-8">
-            <h3 className="font-black text-xl mb-6">SETHI BROTHERS</h3>
-            <div className="space-y-4">
+          {/* SETHI */}
+
+          <div className="comparison-card">
+            <div className="section-label mb-6">
+              PROJECT 02
+            </div>
+
+            <h3 className="font-black text-xl mb-7">
+              SETHI BROTHERS
+            </h3>
+
+            <div className="space-y-6">
               <div>
-                <div className="text-xs text-white/70 uppercase tracking-wider mb-2">Context</div>
-                <p className="text-sm font-semibold">Wholesale & business communication</p>
+                <div className="text-xs text-white/50 uppercase tracking-wider mb-2">
+                  Context
+                </div>
+
+                <p className="text-sm font-semibold">
+                  Wholesale & business communication
+                </p>
               </div>
+
               <div>
-                <div className="text-xs text-white/70 uppercase tracking-wider mb-2">Design Focus</div>
-                <ul className="text-sm text-muted space-y-1">
+                <div className="text-xs text-white/50 uppercase tracking-wider mb-3">
+                  Design Focus
+                </div>
+
+                <ul className="text-sm text-muted space-y-2">
                   <li>• Clarity</li>
                   <li>• Professional communication</li>
                   <li>• Business usability</li>
@@ -393,67 +797,145 @@ export default function BrandIdentityPage() {
         </div>
       </section>
 
-      {/* FINAL SHOWCASE */}
+      {/* =====================================================
+          FINAL SHOWCASE
+          ===================================================== */}
+
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:px-16">
-        <h2 className="text-4xl sm:text-5xl font-black leading-tight mb-4">
-          Built to Work<br />Beyond the Portfolio.
-        </h2>
-        <p className="text-sm text-muted max-w-2xl mb-12">
-          From identity systems to real-world applications, each project is designed to demonstrate how visual communication can create consistency, recognition, and professional brand presence.
-        </p>
+        <div className="mb-12">
+          <div className="section-label mb-6">
+            SELECTED CASE STUDIES
+          </div>
+
+          <h2 className="text-4xl sm:text-5xl font-black leading-[0.95] mb-5">
+            Built to Work
+            <br />
+            Beyond the Portfolio.
+          </h2>
+
+          <p className="text-sm text-muted max-w-2xl">
+            From identity systems to real-world
+            applications, each project demonstrates
+            how visual communication can create
+            consistency, recognition, and professional
+            brand presence.
+          </p>
+        </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
+
+          {/* RAJU CASE STUDY */}
+
           <Link
             to="/work/raju-battery"
-            className="group rounded-[1.2rem] border border-white/10 overflow-hidden bg-white/5 hover:bg-white/10 transition-all duration-300 hover:border-accent/50"
+            className="case-study-card group"
           >
-            <div className="aspect-video">
-              <img src="/assets/projects/Raju brand.png" alt="Raju Inverter Battery branding showcase" className="w-full h-full object-cover" loading="lazy" />
+            <div className="aspect-video overflow-hidden">
+              <img
+                src="/assets/projects/Raju brand.png"
+                alt="Raju Inverter Battery branding showcase"
+                className="w-full h-full object-cover"
+                loading="lazy"
+                draggable="false"
+              />
             </div>
+
             <div className="p-6 flex items-center justify-between">
-              <div className="font-black">View Case Study</div>
+              <div>
+                <div className="text-xs text-white/50 uppercase tracking-wider mb-2">
+                  Case Study 01
+                </div>
+
+                <div className="font-black">
+                  Raju Inverter Battery
+                </div>
+              </div>
+
               <ArrowUpRight
-                size={18}
-                className="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                size={20}
+                className="text-accent transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
               />
             </div>
           </Link>
 
+          {/* SETHI CASE STUDY */}
+
           <Link
             to="/work/sethi-brothers"
-            className="group rounded-[1.2rem] border border-white/10 overflow-hidden bg-white/5 hover:bg-white/10 transition-all duration-300 hover:border-accent/50"
+            className="case-study-card group"
           >
-            <div className="aspect-video">
-              <img src="/assets/projects/sethi brother brand full/primary brand visual.png" alt="Sethi Brothers branding showcase" className="w-full h-full object-cover" loading="lazy" />
+            <div className="aspect-video overflow-hidden">
+              <img
+                src="/assets/projects/sethi brother brand full/primary brand visual.png"
+                alt="Sethi Brothers branding showcase"
+                className="w-full h-full object-cover"
+                loading="lazy"
+                draggable="false"
+              />
             </div>
+
             <div className="p-6 flex items-center justify-between">
-              <div className="font-black">View Case Study</div>
+              <div>
+                <div className="text-xs text-white/50 uppercase tracking-wider mb-2">
+                  Case Study 02
+                </div>
+
+                <div className="font-black">
+                  Sethi Brothers
+                </div>
+              </div>
+
               <ArrowUpRight
-                size={18}
-                className="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                size={20}
+                className="text-accent transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
               />
             </div>
           </Link>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* =====================================================
+          CTA
+          ===================================================== */}
+
       <section className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 lg:px-16">
-        <div className="rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-white/10 to-white/5 p-12 sm:p-16 text-center backdrop-blur-xl">
-          <div className="inline-block absolute inset-0 rounded-[1.5rem] bg-gradient-radial from-accent/10 via-transparent to-transparent opacity-50 pointer-events-none" />
-          <div className="relative z-10">
-            <h2 className="text-4xl sm:text-5xl font-black leading-tight mb-4">
-              Have a Brand<br />Worth Building?
+        <div className="brand-cta">
+          <div
+            className="brand-cta-glow"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 text-center">
+            <div className="section-label justify-center mb-6">
+              LET'S WORK TOGETHER
+            </div>
+
+            <h2 className="text-4xl sm:text-5xl font-black leading-[0.95] mb-5">
+              Have a Brand
+              <br />
+              Worth Building?
             </h2>
+
             <p className="text-base text-muted mb-8 max-w-xl mx-auto">
-              Let's create a visual identity that works across every touchpoint.
+              Let's create a visual identity that works
+              across every touchpoint.
             </p>
+
             <div className="flex gap-4 justify-center flex-wrap">
-              <a href="/#contact" className="btn-secondary">
-                Let's Talk <ArrowUpRight size={18} />
+              <a
+                href="/#contact"
+                className="btn-primary"
+              >
+                Let's Talk
+                <ArrowUpRight size={18} />
               </a>
-              <a href="/resume" className="btn-secondary">
-                View Resume <ArrowUpRight size={18} />
+
+              <a
+                href="/resume"
+                className="btn-secondary"
+              >
+                View Resume
+                <ArrowUpRight size={18} />
               </a>
             </div>
           </div>

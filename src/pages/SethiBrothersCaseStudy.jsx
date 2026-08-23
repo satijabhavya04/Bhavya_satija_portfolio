@@ -2,7 +2,19 @@ import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import { Link } from 'react-router-dom'
 
-function Placeholder({ label, className = '', style = {} }) {
+function Placeholder({ label, className = '', style = {}, src = '' }) {
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={label}
+        className={`w-full h-full object-cover rounded-[1.2rem] ${className}`}
+        style={{ minHeight: 120, ...style }}
+        loading="lazy"
+      />
+    )
+  }
+
   return (
     <div
       className={`rounded-[1.2rem] border border-white/10 bg-black flex items-center justify-center text-center p-4 ${className}`}
@@ -23,7 +35,7 @@ export default function SethiBrothersCaseStudy() {
       <header className="mx-auto max-w-[1200px] px-5 pt-28 pb-12 sm:px-8 lg:px-16">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] items-start">
           <div>
-            <div className="section-label">CASE STUDY / 03</div>
+            <div className="section-label">CASE STUDY </div>
             <h1 className="mt-4 text-5xl font-black leading-[0.95] sm:text-6xl lg:text-7xl">SETHI BROTHERS</h1>
             <h2 className="mt-2 text-xl font-semibold text-muted">BRAND IDENTITY & BUSINESS COMMUNICATION</h2>
             <p className="mt-6 max-w-2xl text-sm leading-7 text-muted">A comprehensive branding project focused on creating a professional visual identity and consistent business communication system for Sethi Brothers.</p>
@@ -47,15 +59,12 @@ export default function SethiBrothersCaseStudy() {
               </div>
             </div>
 
-            <div className="mt-6 flex gap-3 flex-wrap">
-              <a className="btn-secondary">View Brand Identity</a>
-              <a className="btn-secondary">View Case Study</a>
-            </div>
+            
           </div>
 
           <div>
             <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-              <Placeholder label="[ SETHI BROTHERS HERO IMAGE ]" style={{ minHeight: 420 }} />
+              <Placeholder label="Sethi Brothers hero image" src="/assets/projects/sethi brother brand full/primary brand visual.png" style={{ minHeight: 200 }} />
             </div>
           </div>
         </div>
@@ -90,24 +99,13 @@ export default function SethiBrothersCaseStudy() {
                 <li>Collateral design & brand guidelines.</li>
                 <li>Digital implementation & communication assets.</li>
               </ol>
-            </div>
-
-            <div className="mt-8 grid gap-6">
-              <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-                <Placeholder label="[ SETHI BROTHERS PRIMARY VISUAL ]" style={{ minHeight: 300 }} />
-              </div>
-              <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-                <Placeholder label="[ BRAND IDENTITY APPLICATION ]" style={{ minHeight: 300 }} />
-              </div>
-            </div>
-
             <div className="mt-8 rounded-[1.2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
               <h3 className="text-xl font-black">Final Outcome</h3>
               <p className="mt-4 text-sm leading-7 text-muted">
                 A professional identity system, comprehensive business collateral, and brand guidelines that ensure consistency across all business communication channels.
               </p>
             </div>
-          </div>
+          </div></div>
 
           <aside>
             <div className="rounded-[1.2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
@@ -130,39 +128,64 @@ export default function SethiBrothersCaseStudy() {
       </section>
 
       {/* BRAND GALLERY */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h2 className="text-2xl font-black mb-6">Brand Application Gallery</h2>
-        <div className="grid gap-6">
-          <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-            <Placeholder label="[ PRIMARY LOGO & IDENTITY ]" style={{ minHeight: 300 }} />
-          </div>
+<section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
+  <h2 className="mb-6 text-2xl font-black">Brand Application Gallery</h2>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-              <Placeholder label="[ BUSINESS CARD & STATIONERY ]" />
-            </div>
-            <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-              <Placeholder label="[ LETTERHEAD & DOCUMENTS ]" />
-            </div>
-          </div>
+  <div className="grid gap-6">
 
-          <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-            <Placeholder label="[ BRAND COLLATERAL & SIGNAGE ]" style={{ minHeight: 280 }} />
-          </div>
+    {/* PRIMARY LOGO — HERO */}
+    <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02]">
+      <div className="flex min-h-[360px] items-center justify-center p-6 sm:min-h-[420px] lg:min-h-[500px]">
+        <img
+          src="/assets/projects/sethi brother brand full/logo.png"
+          alt="Sethi Brothers primary logo and identity"
+          className="block max-h-[460px] w-auto max-w-full object-contain"
+        />
+      </div>
+    </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
-            <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-              <Placeholder label="[ DIGITAL ASSETS ]" />
-            </div>
-            <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-              <Placeholder label="[ COMMUNICATION DESIGN ]" />
-            </div>
-            <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-              <Placeholder label="[ BRAND GUIDELINES ]" />
-            </div>
-          </div>
+    {/* SOCIAL MEDIA + BUSINESS COLLATERAL */}
+    <div className="grid gap-6 lg:grid-cols-2">
+
+      {/* SOCIAL MEDIA */}
+      <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02]">
+        <div className="flex min-h-[360px] items-center justify-center p-5 sm:min-h-[420px]">
+          <img
+            src="/assets/projects/sethi brother brand full/social media.png"
+            alt="Sethi Brothers social media design"
+            className="block max-h-[390px] w-auto max-w-full object-contain"
+          />
         </div>
-      </section>
+      </div>
+
+      {/* BUSINESS COLLATERAL */}
+      <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02]">
+        <div className="flex min-h-[360px] items-center justify-center p-5 sm:min-h-[420px]">
+          <img
+            src="/assets/projects/sethi brother brand full/business collatoral.png"
+            alt="Sethi Brothers business collateral"
+            className="block max-h-[390px] w-auto max-w-full object-contain"
+          />
+        </div>
+      </div>
+
+    </div>
+
+   {/* THANK YOU POST — SUPPORTING APPLICATION */}
+<div className="flex justify-center">
+  <div className="w-full overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02] lg:w-2/3">
+    <div className="flex min-h-[320px] w-full items-center justify-center p-4">
+      <img
+        src="/assets/projects/sethi brother brand full/thank you post.png"
+        alt="Sethi Brothers thank you post"
+        className="block h-auto w-full object-contain"
+      />
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
 
       {/* BRAND SYSTEM */}
       <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">

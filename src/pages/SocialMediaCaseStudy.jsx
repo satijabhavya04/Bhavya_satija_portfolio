@@ -23,7 +23,7 @@ export default function SocialMediaCaseStudy() {
       <header className="mx-auto max-w-[1200px] px-5 pt-28 pb-12 sm:px-8 lg:px-16">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] items-start">
           <div>
-            <div className="section-label">CASE STUDY / 03</div>
+            
             <h1 className="mt-4 text-5xl font-black leading-[0.95] sm:text-6xl lg:text-7xl">SOCIAL MEDIA</h1>
             <h2 className="mt-2 text-xl font-semibold text-muted">POSTER & CAMPAIGN DESIGN</h2>
             <p className="mt-6 max-w-2xl text-sm leading-7 text-muted">A comprehensive social media and poster campaign designed to engage audiences across platforms — combining editorial direction with strategic design that communicates brand values through visual storytelling.</p>
@@ -37,26 +37,24 @@ export default function SocialMediaCaseStudy() {
                 <div className="text-[0.72rem] text-white/70">Category</div>
                 <div className="mt-1 font-black">Social Media</div>
               </div>
-              <div className="rounded-[0.8rem] border border-white/10 bg-white/5 p-3">
-                <div className="text-[0.72rem] text-white/70">Duration</div>
-                <div className="mt-1 font-black">3 Weeks</div>
-              </div>
+              
               <div className="rounded-[0.8rem] border border-white/10 bg-white/5 p-3">
                 <div className="text-[0.72rem] text-white/70">Year</div>
-                <div className="mt-1 font-black">2026</div>
+                <div className="mt-1 font-black">2025-26</div>
               </div>
             </div>
 
-            <div className="mt-6 flex gap-3">
-              <a className="btn-secondary">View Campaign</a>
-              <a className="btn-secondary">Design Files</a>
-            </div>
+            
           </div>
 
           <div>
             <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
-              <Placeholder label="[ SOCIAL MEDIA / POSTER HERO ]" style={{ minHeight: 420 }} />
-            </div>
+  <img
+    src="/assets/social media/hero.jpg"
+    alt="Social media and poster design"
+    className="w-full h-auto block"
+  />
+</div>
           </div>
         </div>
       </header>
@@ -84,66 +82,189 @@ export default function SocialMediaCaseStudy() {
             <p className="mt-4 text-sm text-muted">The visual direction leverages bold typography, high contrast imagery, and strategic negative space. Every post is designed to stand out in a crowded feed while remaining on-brand and purposeful.</p>
           </div>
           <div>
-            <Placeholder label="[ VISUAL DIRECTION / MOOD ]" style={{ minHeight: 340 }} />
-          </div>
+  <div className="rounded-[1.2rem] border border-white/10 overflow-hidden">
+    <img
+      src="/assets/social media/visual direction.png"
+      alt="Visual direction and mood"
+      className="w-full h-auto block"
+    />
+  </div>
+</div>
         </div>
       </section>
 
-      {/* CAMPAIGN SYSTEM */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">CAMPAIGN SYSTEM</h3>
-        <p className="mt-3 text-sm text-muted">A flexible system covering typography, color language and compositional guidelines for consistent cross-platform design.</p>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
-          <Placeholder label="[ CAMPAIGN DIRECTION ]" style={{ minHeight: 280 }} />
-          <Placeholder label="[ TYPOGRAPHY ]" style={{ minHeight: 280 }} />
-          <Placeholder label="[ COLOR LANGUAGE ]" style={{ minHeight: 280 }} />
-        </div>
-      </section>
+      
 
       {/* POSTER DESIGN */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">POSTER DESIGN</h3>
-        <p className="mt-3 text-sm text-muted">High-impact poster designs created for offline advertising and print visibility across venues and locations.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Placeholder label="[ POSTER 01 ]" />
-          <Placeholder label="[ POSTER 02 ]" />
-          <Placeholder label="[ POSTER 03 ]" />
-          <Placeholder label="[ POSTER 04 ]" />
-        </div>
-      </section>
+<section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
+  <h3 className="text-2xl font-black">POSTER DESIGN</h3>
 
+  <p className="mt-3 text-sm text-muted">
+    High-impact poster designs created for offline advertising and print visibility across venues and locations.
+  </p>
+
+  <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+    <div className="flex h-[420px] items-center justify-center overflow-hidden rounded-[1.2rem] border border-white/5">
+      <img
+        src="/assets/social media/poster 01.png"
+        alt="Social media poster design 01"
+        className="h-full w-full object-contain"
+      />
+    </div>
+
+    <div className="flex h-[420px] items-center justify-center overflow-hidden rounded-[1.2rem] border border-white/5">
+      <img
+        src="/assets/social media/poster 02.jpg"
+        alt="Social media poster design 02"
+        className="h-full w-full object-contain"
+      />
+    </div>
+
+    <div className="flex h-[420px] items-center justify-center overflow-hidden rounded-[1.2rem] border border-white/5">
+      <img
+        src="/assets/social media/poster 03.jpg"
+        alt="Social media poster design 03"
+        className="h-full w-full object-contain"
+      />
+    </div>
+
+    <div className="flex h-[420px] items-center justify-center overflow-hidden rounded-[1.2rem] border border-white/5">
+      <img
+        src="/assets/social media/poster 04.png"
+        alt="Social media poster design 04"
+        className="h-full w-full object-contain"
+      />
+    </div>
+
+  </div>
+</section>
       {/* SOCIAL MEDIA SYSTEM */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">SOCIAL MEDIA SYSTEM</h3>
-        <p className="mt-3 text-sm text-muted">A comprehensive collection of social media assets optimized for multiple platforms including feed posts, stories and carousel content.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Placeholder label="[ INSTAGRAM POST 01 ]" />
-          <Placeholder label="[ INSTAGRAM POST 02 ]" />
-          <Placeholder label="[ INSTAGRAM POST 03 ]" />
-          <Placeholder label="[ INSTAGRAM POST 04 ]" />
-        </div>
+<section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Placeholder label="[ STORY 01 ]" />
-          <Placeholder label="[ STORY 02 ]" />
-          <Placeholder label="[ CAROUSEL ]" />
-        </div>
-      </section>
+  <h3 className="text-2xl font-black">SOCIAL MEDIA SYSTEM</h3>
+
+  <p className="mt-3 max-w-[760px] text-sm text-muted">
+    A comprehensive collection of social media assets optimized for multiple platforms including feed posts, stories and carousel content.
+  </p>
+
+  {/* INSTAGRAM POSTS */}
+  <div className="mt-8">
+
+    <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-muted">
+      Instagram Feed
+    </h4>
+
+    <div className="columns-1 gap-6 sm:columns-2 lg:columns-4 lg:gap-7">
+
+      {/* POST 01 */}
+      <div className="mb-6 break-inside-avoid overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02] lg:mb-7">
+        <img
+          src="/assets/social media/instagram post 01.jpg"
+          alt="Instagram post design 01"
+          className="block h-auto w-full"
+        />
+      </div>
+
+      {/* POST 02 */}
+      <div className="mb-6 break-inside-avoid overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02] lg:mb-7">
+        <img
+          src="/assets/social media/instagram post 02.jpg"
+          alt="Instagram post design 02"
+          className="block h-auto w-full"
+        />
+      </div>
+
+      {/* POST 03 */}
+      <div className="mb-6 break-inside-avoid overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02] lg:mb-7">
+        <img
+          src="/assets/social media/instagram post 03.jpg"
+          alt="Instagram post design 03"
+          className="block h-auto w-full"
+        />
+      </div>
+
+      {/* POST 04 */}
+      <div className="mb-6 break-inside-avoid overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02] lg:mb-7">
+        <img
+          src="/assets/social media/instagram post 04.jpg"
+          alt="Instagram post design 04"
+          className="block h-auto w-full"
+        />
+      </div>
+
+    </div>
+  </div>
+
+
+  {/* STORIES + CAROUSEL */}
+  <div className="mt-12">
+
+    
+
+    <div className="mt-6 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:gap-8">
+
+      {/* STORY 01 */}
+      <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02]">
+        <img
+          src="/assets/social media/story 01.jpg"
+          alt="Instagram story design 01"
+          className="block h-auto w-full"
+        />
+      </div>
+
+      {/* STORY 02 */}
+      <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/[0.02]">
+        <img
+          src="/assets/social media/story 02.png"
+          alt="Instagram story design 02"
+          className="block h-auto w-full"
+        />
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
       {/* CAMPAIGN APPLICATIONS */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">CAMPAIGN APPLICATIONS</h3>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Placeholder label="[ PROMOTIONAL CREATIVE ]" />
-          <Placeholder label="[ DIGITAL AD ]" />
-          <Placeholder label="[ CAMPAIGN BANNER ]" />
-          <Placeholder label="[ EMAIL CREATIVE ]" />
-          <Placeholder label="[ WEBSITE BANNER ]" />
-          <Placeholder label="[ VIDEO THUMBNAIL ]" />
-        </div>
-      </section>
+<section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
 
+  <h3 className="text-2xl font-black">CAMPAIGN APPLICATIONS</h3>
+
+  <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-4 lg:gap-8">
+
+    {/* PROMOTIONAL CREATIVE */}
+    <div className="overflow-hidden rounded-[1.2rem] border border-white/10">
+      <img
+        src="/assets/social media/promotional creative.jpg"
+        alt="Promotional creative"
+        className="block h-auto w-full"
+      />
+    </div>
+
+    {/* DIGITAL AD */}
+    <div className="overflow-hidden rounded-[1.2rem] border border-white/10">
+      <img
+        src="/assets/social media/digital ad.jpg"
+        alt="Digital advertisement"
+        className="block h-auto w-full"
+      />
+    </div>
+
+    {/* CAMPAIGN BANNER */}
+    <div className="flex items-center overflow-hidden rounded-[1.2rem] border border-white/10 lg:col-span-2">
+      <img
+        src="/assets/social media/campaign banner.jpg"
+        alt="Campaign banner"
+        className="block h-auto w-full"
+      />
+    </div>
+
+  </div>
+
+</section>
       {/* DESIGN PROCESS */}
       <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">
         <h3 className="text-2xl font-black">DESIGN PROCESS</h3>
@@ -196,13 +317,7 @@ export default function SocialMediaCaseStudy() {
         </div>
       </section>
 
-      {/* FINAL CAMPAIGN SHOWCASE */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-16 sm:px-8 lg:px-16">
-        <h3 className="text-2xl font-black">FINAL CAMPAIGN SHOWCASE</h3>
-        <div className="mt-6">
-          <Placeholder label="[ FINAL CAMPAIGN SHOWCASE ]" style={{ minHeight: 520 }} />
-        </div>
-      </section>
+      
 
       {/* KEY LEARNINGS */}
       <section className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:px-16">

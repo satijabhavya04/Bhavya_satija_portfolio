@@ -10,13 +10,8 @@ const createCards = [
   { title: 'Cinematic Visual Tests', description: 'Mood-led motion experiments with texture, color and atmosphere.' },
 ]
 
-const projects = [
-  { id: '01', title: 'Raju Inverter Battery Motion Ad', image: '/assets/project1.png', slug: '/work/raju-battery' },
-  { id: '02', title: 'AXEN Drop 01 Motion Concept', image: '/assets/project2.png' },
-  { id: '03', title: 'Love, Lies & A Fall Poster Motion', image: '/assets/project4.jpg' },
-  { id: '04', title: 'AI Film Frame Motion Test', image: '/assets/project5.png' },
-  { id: '05', title: 'Short-Form Editing Practice', image: '/assets/project6.png' },
-]
+const projects = []
+  
 
 const processSteps = ['Concept', 'Visual Assets', 'Motion & Editing', 'Final Export']
 
@@ -55,13 +50,8 @@ export default function MotionPage() {
             <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
               Short-form edits, animated posters, brand promo videos, and cinematic motion tests built for digital storytelling.
             </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a href="/motion" className="btn-primary">
-                Watch Showreel <Play size={18} />
-              </a>
-              <Link to="/work" className="btn-secondary">
-                View Projects <ArrowUpRight size={18} />
-              </Link>
+            <div>
+              
             </div>
           </div>
 
@@ -131,30 +121,7 @@ export default function MotionPage() {
         </div>
       </section>
 
-      <section className="section-shell border-t border-line">
-        <div className="section-label">Featured Motion Projects</div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-          {projects.map((project) => (
-            project.slug ? (
-              <Link key={project.id} to={project.slug} className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5 backdrop-blur-xl block">
-                <img src={project.image} alt={project.title} className="h-56 w-full object-cover" loading="lazy" />
-                <div className="p-4">
-                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-accent">{project.id}</p>
-                  <h3 className="mt-2 text-base font-black leading-tight">{project.title}</h3>
-                </div>
-              </Link>
-            ) : (
-              <div key={project.id} className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5 backdrop-blur-xl">
-                <img src={project.image} alt={project.title} className="h-56 w-full object-cover" loading="lazy" />
-                <div className="p-4">
-                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-accent">{project.id}</p>
-                  <h3 className="mt-2 text-base font-black leading-tight">{project.title}</h3>
-                </div>
-              </div>
-            )
-          ))}
-        </div>
-      </section>
+      
 
       <section className="section-shell border-t border-line">
         <div className="section-label">My Motion Process</div>

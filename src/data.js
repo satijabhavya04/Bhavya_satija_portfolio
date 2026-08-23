@@ -26,14 +26,42 @@ export const heroCards = [
   { title: 'NEON CITY', subtitle: 'VISUAL DEVELOPMENT', image: '/assets/hero5.jpg', className: 'hero-card-f' },
 ]
 
+export const brandIdentityAssets = {
+  raju: {
+    id: 'raju-brand',
+    hero: {
+      src: '/assets/projects/Raju brand all/business collateral presentation.png',
+      alt: 'Raju Inverter Battery brand presentation',
+    },
+    images: [
+      { src: '/assets/projects/Raju brand all/logo.png', alt: 'Raju Inverter Battery logo system', aspectRatio: '1672 / 941' },
+      { src: '/assets/projects/Raju brand all/business collateral presentation.png', alt: 'Raju business collateral and stationery', aspectRatio: '1600 / 1000' },
+      { src: '/assets/projects/Raju brand all/promotional design.png', alt: 'Raju promotional design', aspectRatio: '1122 / 1402' },
+      { src: '/assets/projects/Raju brand all/business card.png', alt: 'Raju business card', aspectRatio: '1400 / 1123' },
+      { src: '/assets/projects/Raju brand all/digital website visual.png', alt: 'Raju digital website visual', aspectRatio: '1536 / 1024' },
+    ],
+  },
+  sethi: {
+    id: 'sethi-brothers',
+    hero: {
+      src: '/assets/projects/sethi brother brand full/primary brand visual.png',
+      alt: 'Sethi Brothers primary brand visual',
+    },
+    images: [
+      { src: '/assets/projects/sethi brother brand full/logo.png', alt: 'Sethi Brothers logo identity', aspectRatio: '1827 / 861' },
+      { src: '/assets/projects/sethi brother brand full/primary brand visual.png', alt: 'Sethi Brothers primary brand visual', aspectRatio: '1536 / 1024' },
+    ],
+  },
+}
+
 export const projects = [
   {
     title: 'Brand Identity & Business Collateral',
     category: 'Branding',
     tags: ['Print', 'Digital'],
-    image: '/assets/projects/Raju brand.png',
+    image: brandIdentityAssets.raju.hero.src,
     slug: '/work/brand-identity',
-    slideshow: ['/assets/projects/Raju brand.png', '/assets/projects/sethi brothers.png'],
+    slideshow: [brandIdentityAssets.raju.hero.src, brandIdentityAssets.sethi.hero.src],
   },
   {
     title: 'Streetwear Brand Identity',
